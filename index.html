@@ -1,13 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sudoku-solver-js</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Sudoku Solver | Vanilla JS</title>
+</head>
+
+<body>
+  <header class="main-header">
+    <h1>Sudoku Solver</h1>
+    <p>Play, generate new boards, or solve any Sudoku with backtracking.</p>
+  </header>
+
+  <main class="app">
+    <section class="controls" aria-label="Game controls">
+      <div class="controls__group">
+        <label for="difficulty-select" class="controls__label">Difficulty:</label>
+        <select id="difficulty-select" class="controls__select">
+          <option value="classic">Classic (Example)</option>
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <button id="btn-new" type="button" class="btn btn--primary">New Board</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__label">Time</span>
+          <span id="timer" class="stat__value">00:00:00</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Best (<span id="best-label">Medium</span>)</span>
+          <span id="best-time" class="stat__value">--:--:--</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-card">
+      <div id="sudoku-board" class="board" role="grid" aria-label="9 by 9 Sudoku board"></div>
+      <p id="status-message" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="actions" aria-label="Sudoku actions">
+      <button id="btn-solve" type="button" class="btn btn--primary">Solve</button>
+      <button id="btn-check" type="button" class="btn btn--secondary">Check</button>
+      <button id="btn-hint" type="button" class="btn btn--secondary">Hint</button>
+      <button id="btn-reset" type="button" class="btn btn--outline">Reset</button>
+      <button id="btn-clear" type="button" class="btn btn--outline">Clear (Custom)</button>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-content">
+      <img src="./favicon.svg" alt="Logo Fer Mamone" class="footer-logo" />
+      <p>Developed with 💜 by <span>Maria Fernanda Mamone</span></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+
 </html>

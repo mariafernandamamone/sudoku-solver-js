@@ -1,0 +1,108 @@
+@use 'variables' as *;
+
+.board-card {
+    background: $card-bg;
+    border: 1px solid $border-color;
+    border-radius: $radius;
+    box-shadow: $shadow-soft;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    width: 100%;
+    max-width: 486px;
+    aspect-ratio: 1 / 1;
+    border: 2.5px solid $primary-violet;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: $card-bg;
+}
+
+.cell {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-right: 1px solid $border-color;
+    border-bottom: 1px solid $border-color;
+    text-align: center;
+    font-family: inherit;
+    font-size: clamp(1rem, 4.5vw, 1.45rem);
+    font-weight: 600;
+    color: $primary-violet;
+    background-color: $card-bg;
+    caret-color: $primary-violet;
+    transition: background-color 0.15s ease;
+
+    &:focus {
+        outline: none;
+        background-color: $violet-soft;
+    }
+
+    // Thick vertical borders for 3x3 boxes
+    &--border-right {
+        border-right: 2.5px solid $primary-violet;
+    }
+
+    // Thick horizontal borders for 3x3 boxes
+    &--border-bottom {
+        border-bottom: 2.5px solid $primary-violet;
+    }
+
+    &--fixed {
+        background-color: $violet-fixed;
+        color: $text-dark;
+        font-weight: 800;
+        cursor: default;
+
+        &:focus {
+            background-color: $violet-fixed;
+        }
+    }
+
+    &--solved {
+        color: $success-text;
+        background-color: $success-bg;
+    }
+
+    &--hint {
+        background-color: $violet-soft;
+        color: $primary-hover;
+        font-weight: 700;
+    }
+
+    &--invalid {
+        background-color: $error-bg;
+        color: $error-text;
+    }
+}
+
+.status {
+    min-height: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    width: 100%;
+
+    &--success {
+        background-color: $success-bg;
+        color: $success-text;
+    }
+
+    &--error {
+        background-color: $error-bg;
+        color: $error-text;
+    }
+
+    &--info {
+        background-color: $violet-soft;
+        color: $primary-violet;
+    }
+}
